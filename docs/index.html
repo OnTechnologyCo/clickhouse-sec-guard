@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClickHouse Sec Guard — config.xml &amp; users.xml Security Auditor</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="badge">Zero-Upload Client-Side Auditor · ClickHouse OLAP XML</div>
+      <h1>ClickHouse Sec Guard</h1>
+      <p class="subtitle">
+        Audit ClickHouse config.xml and users.xml files for plaintext/empty passwords, wildcard listen_host,
+        TLS ports &amp; OpenSSL protocol floors, ::/0 user networks, default user privilege escalation, and query DoS quotas.
+      </p>
+      <div class="actions">
+        <button id="loadVulnerableBtn" type="button" class="btn btn-secondary">Load Vulnerable XML</button>
+        <button id="loadHardenedBtn" type="button" class="btn btn-primary">Load Hardened ClickHouse XML</button>
+        <label class="btn btn-outline" for="fileInput">Open Local .xml</label>
+        <input id="fileInput" type="file" accept=".xml,text/xml,text/plain" hidden />
+        <button id="auditBtn" type="button" class="btn btn-accent">Run Audit</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container grid">
+    <section class="panel">
+      <div class="panel-header">
+        <h2>ClickHouse XML (config.xml / users.xml)</h2>
+        <span id="metaLine" class="meta-line">Ready</span>
+      </div>
+      <textarea id="xmlInput" spellcheck="false" aria-label="ClickHouse XML configuration"></textarea>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>OLAP Security Audit Report</h2>
+        <span id="scoreSummary" class="score-pill">0/100 (AT_RISK) · 0 finding(s)</span>
+      </div>
+      <div id="findingsList" class="findings-list"></div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <span>100% browser-local execution — your ClickHouse XML configs never leave your machine.</span>
+    <a href="https://github.com/OnTechnologyCo/clickhouse-sec-guard" target="_blank" rel="noopener noreferrer">GitHub &amp; Python CLI</a>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
